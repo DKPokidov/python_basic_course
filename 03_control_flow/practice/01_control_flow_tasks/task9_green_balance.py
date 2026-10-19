@@ -14,14 +14,13 @@
 4. Если цикл завершился без нарушений, выводит: «Нормы соблюдены».
 """
 s = int(input('Общая площадь района: '))
-zastr = 0
+s_zas = 0
 s_build = int(input('Площадь застройки: '))
 while s_build != 0:
-   zastr += s_build
+   s_zas += s_build
    s_build = int(input('Площадь застройки: '))
-green = ((s - zastr) / s) * 100
+green = ((s - s_zas) / s) * 100
 if green < 30:
    print('Нарушение нормы зелёных зон!')
 else:
    print('Нормы соблюдены')
-   
