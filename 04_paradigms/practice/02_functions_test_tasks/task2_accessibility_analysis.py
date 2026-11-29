@@ -20,4 +20,12 @@
 
 
 def accessibility_analysis(data):
-    pass
+    result = {}
+    for obj in data['objects']:
+        if obj["accessibility"]["ramp"] == True:
+            district = obj["district"]
+            if district not in result:
+                result[district] = 0
+            result[district] += 1
+
+    return result
