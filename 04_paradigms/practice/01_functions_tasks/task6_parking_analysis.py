@@ -28,11 +28,13 @@
 #         print(i, file=initialise)
 
 high_load_parkings = ["название_парковки;вместимость;занято;занятость_%"]
+THRESHOLD = 80
+
 with open("parkings.txt", "r") as parking_lots:
     for parking in parking_lots.readlines()[1:]:
         name, capacity, taken = parking.split(";")
         occupied = round(int(taken)/int(capacity) * 100, 1)
-        if occupied > 80:
+        if occupied > THRESHOLD:
             high_load_parkings.append(f"{parking[:-1]};{occupied}")
 with open("high_load_parkings.txt", "x") as result:
     for item in high_load_parkings:

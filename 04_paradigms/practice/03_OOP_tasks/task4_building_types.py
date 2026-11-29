@@ -41,9 +41,7 @@ class Building:
 
 class ResidentialBuilding(Building):
     def __init__(self, name, height, year_built, number_of_apartments):
-        self.name = name
-        self.height = height
-        self.year_built = year_built
+        super().__init__(name, height, year_built, "жилой")
         self.number_of_apartments = number_of_apartments
         self.type = "жилой"
         pass
@@ -54,11 +52,8 @@ class ResidentialBuilding(Building):
 
 class OfficeBuilding(Building):
     def __init__(self, name, height, year_built, number_of_floors):
-        self.name = name
-        self.height = height
-        self.year_built = year_built
+        super().__init__(name, height, year_built, "офисный")
         self.number_of_floors = number_of_floors
-        self.type = "офисный"
         pass
 
     def get_info(self):
@@ -67,12 +62,11 @@ class OfficeBuilding(Building):
 
 class ShoppingCenter(Building):
     def __init__(self, name, height, year_built, number_of_shops):
-        self.name = name
-        self.height = height
-        self.year_built = year_built
+        super().__init__(name, height, year_built, "торговый")
         self.number_of_shops = number_of_shops
-        self.type = "торговый"
 
     def get_info(self):
         return Building(self.name, self.height, self.year_built, self.type).get_info() + f", магазинов: {self.number_of_shops}"
-   
+
+
+print(ShoppingCenter("dumb and co", 123, 1202, 12).get_info())

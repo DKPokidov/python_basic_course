@@ -39,9 +39,7 @@ class Vehicle:
 
 class Car(Vehicle):
     def __init__(self, brand, model, year, doors):
-        self.brand = brand
-        self.model = model
-        self.year = year
+        super().__init__(brand, model, year)
         self.doors = doors
     def start_engine(self):
         return f"Автомобиль {self.brand} {self.model} завёлся с характерным звуком"
@@ -52,9 +50,7 @@ class Car(Vehicle):
 
 class Motorcycle(Vehicle):
     def __init__(self, brand, model, year, has_sidecar):
-        self.brand = brand
-        self.model = model
-        self.year = year
+        super().__init__(brand, model, year)
         self.has_sidecar = has_sidecar
         pass
     def start_engine(self):
