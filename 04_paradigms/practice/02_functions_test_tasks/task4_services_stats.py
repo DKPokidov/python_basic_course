@@ -18,6 +18,17 @@
 в поле "services".
 """
 
-
 def services_stats(data):
-    pass
+    result = {}
+
+    for obj in data["objects"]:
+        obj_type = obj["type"]
+
+        if obj_type not in result:
+            result[obj_type] = []
+
+        for service in obj["services"]:
+            if service not in result[obj_type]:
+                result[obj_type].append(service)
+
+    return result
