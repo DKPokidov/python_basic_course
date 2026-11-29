@@ -13,4 +13,14 @@
 
 
 def greetings(names):
-    yield
+    for name in names:
+        yield f'Привет, {name}!'
+
+
+'''names = ['вика', 'борис', 'рома']
+# a = greetings(names))
+# print(next(a))
+# print(next(a))
+# print(next(a))
+for greeting in greetings(names):
+    print(greeting)'''

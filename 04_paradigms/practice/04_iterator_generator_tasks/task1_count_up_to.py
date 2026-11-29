@@ -12,4 +12,12 @@
 
 
 def count_up_to(n):
-    yield
+    for x in range(1, n + 1):
+        yield x
+
+
+'''a = count_up_to(5)
+print(next(a))
+print(next(a))'''
+# for num in count_up_to(5):
+#   print(num)
