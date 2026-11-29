@@ -27,3 +27,4 @@ def accessibility_analysis(data):
         if elem["accessibility"]["ramp"]:
             ans[elem["district"]] += 1
     return ans
+
