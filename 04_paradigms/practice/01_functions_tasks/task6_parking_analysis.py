@@ -20,3 +20,14 @@
    * строки: «Парковка_1;100;90;90.0» (занятость_% — число с плавающей точкой);
    * заголовок записывается всегда, даже если подходящих парковок нет.
 """
+parkings = []
+with open(r'parkings.txt', 'r', encoding='utf-8') as f:
+    head = f.readline()
+    for line in f:
+        parkings.append(line.strip().split(';'))
+with open('high_load_parkings.txt', 'w+', encoding='utf-8') as f:
+    f.write('название_парковки;вместимость;занято;занятость_%\n')
+    for parking in list(filter(lambda x: (float(x[2]) / float(x[1]) * 100) > 80, parkings)):
+        load_percent = float(parking[2]) / float(parking[1]) * 100
+        parking.append(load_percent)
+        print(*parking, sep=';', file=f)

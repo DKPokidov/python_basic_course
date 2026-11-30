@@ -18,5 +18,12 @@
 """
 
 
-def analyze_park(data, threshold=50):
-    pass
+def analyze_park(data: dict, threshold=50) -> dict:
+    dicts = {}
+    for name in data.keys():
+        density = round(data[name]['visitors_day'] / data[name]['area_ha'], 1)
+        entrance_load = round(
+            data[name]['visitors_day'] / data[name]['entrances'])
+        dicts[name] = {'density': density, 'entrance_load': entrance_load,
+                       'status': 'перегружен' if density >= threshold else 'в норме'}
+    return dicts

@@ -17,3 +17,13 @@
 с сохранённым содержимым, а файлы original.txt и copy.txt не должны
 существовать.
 """
+import os
+
+with open('original.txt', 'w+', encoding='utf-8') as f:
+    f.write('Это оригинальный файл.')
+with open('original.txt', 'r+', encoding='utf-8') as f:
+    text = f.read()
+    with open('copy.txt', 'w+', encoding='utf-8') as f2:
+        f2.write(text)
+os.rename('copy.txt', 'renamed_copy.txt')
+os.remove('original.txt')

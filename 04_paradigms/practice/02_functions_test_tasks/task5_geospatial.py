@@ -21,4 +21,11 @@
 
 
 def find_least_served_districts(data, n=3):
-    pass
+    districts = {}
+    for object in data['objects']:
+        if object['district'] not in districts:
+            districts[object['district']] = 0
+        districts[object['district']] += 1
+    districts = list(sorted([(district, districts[district])
+                     for district in districts.keys()], key=lambda x: x[1]))
+    return districts[:n]

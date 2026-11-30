@@ -21,5 +21,18 @@
 """
 
 
-def analyze_grades(data):
-    pass
+def analyze_grades(data: list):
+    students = {}
+    disciplines = {}
+    discs = []
+    for name, disc, grade in data:
+        if name not in students.keys():
+            students[name] = []
+        students[name].append(grade)
+        if disc not in disciplines:
+            disciplines[disc] = []
+            discs.append(disc)
+        disciplines[disc].append(grade)
+    students = {student: sum(
+        students[student]) / len(students[student]) for student in students.keys()}
+    return {'students_avg': students, 'best_course': max([[sum(disciplines[disc]) / len(disciplines[disc]), disc] for disc in discs], key=lambda x: x[0])[1]}

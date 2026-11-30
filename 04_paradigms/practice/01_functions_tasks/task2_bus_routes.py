@@ -19,9 +19,9 @@
 """
 
 
-def load_per_km(route):
-    pass
+def load_per_km(route: dict) -> float:
+    return float(f'{route["passengers"] / route["length"]:.1f}')
 
 
-def needs_review(load):
-    pass
+def needs_review(load: float) -> bool:
+    return load < 200

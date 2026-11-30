@@ -15,6 +15,24 @@
 Используйте yield для каждого измерения.
 """
 
+import random
 
-def noisy_measurements(base_values, noise_level=0.1):
-    yield
+
+def noisy_measurements(base_values: list, noise_level: float = 0.1):
+    value_index = 0
+    while value_index < len(base_values):
+        a = base_values[value_index] * \
+            (1 + random.uniform(-noise_level, noise_level))
+        b = base_values[value_index] * \
+            (1 + random.uniform(-noise_level, noise_level))
+        c = base_values[value_index] * \
+            (1 + random.uniform(-noise_level, noise_level))
+        yield a
+        yield b
+        yield c
+        value_index += 1
+
+
+if __name__ == '__main__':
+    noise = list(noisy_measurements([1]))
+    print(len(noise))

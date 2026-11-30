@@ -17,10 +17,31 @@ __next__() и __init__(self, start, end).
 
 class PrimeIterator:
     def __init__(self, start, end):
-        pass
+        self.current = start - 1
+        self.end = end
 
     def __iter__(self):
-        pass
+        return self
+
+    def _is_prime(self) -> bool:
+        if self.current == 1:
+            return False
+        for div in range(2, int(self.current**0.5) + 1):
+            if self.current % div == 0:
+                return False
+        else:
+            return True
 
     def __next__(self):
-        pass
+        self.current += 1
+        while not self._is_prime():
+            self.current += 1
+        if self.current >= self.end:
+            raise StopIteration
+        return self.current
+
+
+if __name__ == '__main__':
+    iterator = PrimeIterator(1, 10)
+    for i in iterator:
+        print(i)

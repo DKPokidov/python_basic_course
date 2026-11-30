@@ -20,4 +20,4 @@
 
 
 def accessibility_analysis(data):
-    pass
+    return {district: sum(obj['accessibility']['ramp'] for obj in data['objects'] if obj['district'] == district) for district in set(obj1['district'] for obj1 in data['objects'])}
