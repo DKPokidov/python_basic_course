@@ -19,4 +19,14 @@
 
 
 def analyze_park(data, threshold=50):
-    pass
+  result = {}
+  for park_name, park_data in data.items():
+    density = round(park_data["visitors_day"] / park_data["area_ha"], 1)
+    entrance_load = round(park_data["visitors_day"] / park_data["entrances"])
+    status = "перегружен" if density >= threshold else "в норме"
+    result[park_name] = {
+      "density": density,
+      "entrance_load": entrance_load,
+      "status": status
+      }
+  return result 

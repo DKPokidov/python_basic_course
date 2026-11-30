@@ -22,4 +22,8 @@
 
 
 def filter_by_type(data, obj_type):
-    pass
+    names = []
+    for obj in data['objects']:
+        if obj['type'] == obj_type:
+            names.append(obj['name'])
+    return names
