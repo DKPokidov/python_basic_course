@@ -15,6 +15,11 @@
 Используйте yield для каждого измерения.
 """
 
-
+import random  
 def noisy_measurements(base_values, noise_level=0.1):
-    yield
+    for value in base_values:
+        for i in range(3):
+            measurement = value * (1 + random.uniform(-noise_level, noise_level))
+            yield measurement
+
+    

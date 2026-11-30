@@ -14,13 +14,26 @@
 __next__() и __init__(self, start, end).
 """
 
-
+def prime(number):
+    if number < 2:
+        return False 
+    for i in range(2, number):
+        if number % i == 0:
+            return False     
+    return True
 class PrimeIterator:
     def __init__(self, start, end):
-        pass
+        self.start = start
+        self.end = end
 
     def __iter__(self):
-        pass
-
+        return self
+    
     def __next__(self):
-        pass
+        while self.start < self.end:
+            number = self.start
+            self.start += 1
+            if prime(number):
+                return number
+        raise StopIteration
+    

@@ -20,4 +20,11 @@
 
 
 def accessibility_analysis(data):
-    pass
+    result = {}
+    for object in data['objects']:
+        if object['accessibility']['ramp'] == True:
+            district = object['district']
+            count = result.get(district, 0)
+            result.update({object['district']: count + 1 })
+    return result
+            
