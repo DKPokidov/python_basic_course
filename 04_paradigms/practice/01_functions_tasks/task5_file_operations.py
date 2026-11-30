@@ -20,8 +20,8 @@
 import shutil
 import os
 
-with open('original.txt', 'w') as original:
-    original.write('Это оригинальный файл.')
-copy = shutil.copyfile('original.txt', 'copy.txt')
-renamed = os.rename('copy.txt', 'renamed_copy.txt')
-os.remove('original.txt')
+with open('original.txt', 'w') as original: # создание файла так как w
+    original.write('Это оригинальный файл.') # записывается строка в файл
+copy = shutil.copyfile('original.txt', 'copy.txt') # копирует оригинальный файл в новый файл-копию
+renamed = os.rename('copy.txt', 'renamed_copy.txt') # переименование
+os.remove('original.txt') # удаление оригинального файла

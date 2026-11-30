@@ -22,9 +22,9 @@
 
 
 def analyze_grades(data):
-    student_stat = {}
+    student_stat = {} # 2 вспомогательных словаря для сбора статисткики по каждому студенты {студент: [сумм. оценка, колво оценок]}
     course_stat = {}
-    for student, course, grade in data:
+    for student, course, grade in data: # цикл для заполнения этих словарей
         if student not in student_stat:
             student_stat[student] = [grade, 1]
         else:
@@ -36,15 +36,15 @@ def analyze_grades(data):
             course_stat[course][0] += grade
             course_stat[course][1] += 1
     student_avg = {}
-    for student, (grade, grade_number) in student_stat.items():
+    for student, (grade, grade_number) in student_stat.items(): # распаковка словаря и заполнение нужного
         student_avg[student] = round(grade / grade_number, 1)
 
     best_course = None
     course_avg = {}
-    for course, (grade, grade_quantity) in course_stat.items():
+    for course, (grade, grade_quantity) in course_stat.items(): # то же самое
         course_avg[course] = round(grade / grade_quantity, 1)
-    best_course = max(course_avg, key=course_avg.get) if course_avg else None 
+    best_course = max(course_avg, key=course_avg.get) if course_avg else None # ключ словаря с максимальным значением + проверка на пустой data
     return {
         'students_avg': student_avg,
         'best_course': best_course
-    }
+    }  

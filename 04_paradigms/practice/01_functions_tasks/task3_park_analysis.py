@@ -24,7 +24,7 @@ def analyze_park(data, threshold=50):
         density = round(info['visitors_day'] / info['area_ha'], 1)
         entrance_load = round(info['visitors_day'] / info['entrances'])
         status = 'перегружен' if density >= threshold else 'в норме'
-        result[name] = {
+        result[name] = {         # словарь со словарями с ключом name, значением словарем
             'density': density,
             'entrance_load': entrance_load,
             'status': status

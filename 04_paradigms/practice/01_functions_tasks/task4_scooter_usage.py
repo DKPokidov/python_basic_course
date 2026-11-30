@@ -22,11 +22,11 @@ def analyze_scooter_usage(data):
     new_data = []
     speed_kmh = None
     for info in data:
-        trip_copy = info.copy()
+        trip_copy = info.copy() # создание копий словарей
         if info['duration_min'] == 0:
             speed_kmh = 0.0
         else:
             speed_kmh = round(info['distance_km'] / info['duration_min'] * 60, 1)
-        trip_copy['speed_kmh'] = speed_kmh
-        new_data.append(trip_copy)
+        trip_copy['speed_kmh'] = speed_kmh # добавляет в копию словарей новый ключ и значение
+        new_data.append(trip_copy) # добавляет каждый словарь в нужный список
     return new_data
