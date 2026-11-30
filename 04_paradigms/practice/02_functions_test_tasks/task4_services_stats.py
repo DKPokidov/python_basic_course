@@ -20,4 +20,11 @@
 
 
 def services_stats(data):
-    pass
+    types = {}
+    for object in data['objects']:
+        if object['type'] not in types.keys():
+            types[object['type']] = set()
+        types[object['type']] |= set(object['services'])
+    for name in types.keys():
+        types[name] = list(types[name])
+    return types

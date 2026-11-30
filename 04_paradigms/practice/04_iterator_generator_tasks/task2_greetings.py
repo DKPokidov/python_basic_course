@@ -12,5 +12,14 @@
 """
 
 
-def greetings(names):
-    yield
+def greetings(names: list) -> iter:
+    n = 0
+    while n < len(names):
+        yield f'Привет, {names[n]}!'
+        n += 1
+
+
+if __name__ == '__main__':
+    greet = greetings(['a', 'b', 'c'])
+    for i in greet:
+        print(i)

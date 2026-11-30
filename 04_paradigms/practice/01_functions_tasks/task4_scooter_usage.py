@@ -18,5 +18,13 @@
 """
 
 
-def analyze_scooter_usage(data):
-    pass
+def analyze_scooter_usage(datas: list) -> list:
+    dicts = []
+    for data in datas:
+        if data['duration_min'] != 0:
+            data['speed_kmh'] = round(
+                (data['distance_km'] / data['duration_min']) * 60, 1)
+        else:
+            data['speed_kmh'] = 0.0
+        dicts += [data]
+    return dicts

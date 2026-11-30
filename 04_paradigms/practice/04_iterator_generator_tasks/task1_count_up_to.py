@@ -12,4 +12,13 @@
 
 
 def count_up_to(n):
-    yield
+    count = 1
+    while count <= n:
+        yield count
+        count += 1
+
+
+if __name__ == '__main__':
+    counter = count_up_to(25)
+    for i in counter:
+        print(i)
