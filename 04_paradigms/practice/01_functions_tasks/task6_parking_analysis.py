@@ -28,6 +28,6 @@ with open(r'parkings.txt', 'r', encoding='utf-8') as f:
 with open('high_load_parkings.txt', 'w+', encoding='utf-8') as f:
     f.write('название_парковки;вместимость;занято;занятость_%\n')
     for parking in list(filter(lambda x: (float(x[2]) / float(x[1]) * 100) > 80, parkings)):
-        parking.append(float(parking[2])
-                       / float(parking[1]) * 100)
+        load_percent = float(parking[2]) / float(parking[1]) * 100
+        parking.append(load_percent)
         print(*parking, sep=';', file=f)
