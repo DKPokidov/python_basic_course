@@ -55,4 +55,4 @@ class Motorcycle(Vehicle):
         return f'Мотоцикл {self.brand} {self.model} рычит при запуске'
 
     def info(self) -> str:
-        return f'{self.year} {self.brand} {self.model}, {'с коляской' if self.has_sidecar else 'без коляски'}'
+        return f"{self.year} {self.brand} {self.model}, {'с коляской' if self.has_sidecar else 'без коляски'}"

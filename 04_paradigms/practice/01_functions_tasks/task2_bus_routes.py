@@ -20,7 +20,7 @@
 
 
 def load_per_km(route: dict) -> float:
-    return float(f'{route['passengers'] / route['length']:.1f}')
+    return float(f'{route["passengers"] / route["length"]:.1f}')
 
 
 def needs_review(load: float) -> bool:
