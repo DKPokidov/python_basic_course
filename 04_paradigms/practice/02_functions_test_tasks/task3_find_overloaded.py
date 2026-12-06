@@ -19,7 +19,6 @@ capacity > threshold. Возвращает список строк "{name} ({cap
 Строки возвращаются в порядке следования объектов в данных.
 """
 
-
 def find_overloaded(data, threshold=100):
     result = []
     for obj in data["objects"]:

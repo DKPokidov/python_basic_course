@@ -18,10 +18,9 @@
 "district".
 """
 
-
 def accessibility_analysis(data):
     result = {}
-
+    
     for obj in data.get("objects", []):
         accessibility = obj.get("accessibility", {})
 
