@@ -9,7 +9,9 @@
 Функция count_up_to(n) — генератор, который выдаёт числа от 1 до n
 включительно через yield.
 """
-
-
 def count_up_to(n):
-    yield
+    i = 1
+    while i <= n:
+        yield i
+        i += 1
+        

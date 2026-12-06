@@ -18,7 +18,11 @@
 Каждый объект — словарь с полями "type", "name", "district", "capacity",
 "coordinates", "accessibility", "services".
 """
-
-
 def find_least_served_districts(data, n=3):
-    pass
+    counts = {}
+
+    for obj in data['objects']:
+        name = obj['district']
+        counts[name] = counts.get(name, 0) + 1
+
+    return sorted(counts.items(), key=lambda item: item[1])[:n]

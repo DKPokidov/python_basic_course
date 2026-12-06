@@ -16,7 +16,18 @@
 - Функция возвращает dict {название: {"density": ..., "entrance_load": ...,
                                        "status": ...}}.
 """
-
-
 def analyze_park(data, threshold=50):
-    pass
+    result = {}
+    for name in data:
+        park = data[name]
+        density = round(park['visitors_day'] / park['area_ha'], 1)
+        entrance_load = round(park['visitors_day'] / park['entrances'])
+
+        status = 'перегружен' if density >= threshold else 'в норме'
+
+        result[name] = {
+            'density': density, 
+            'entrance_load': entrance_load,
+            'status': status
+        }
+    return result

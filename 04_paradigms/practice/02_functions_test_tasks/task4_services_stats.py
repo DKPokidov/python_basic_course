@@ -17,7 +17,11 @@
 "coordinates", "accessibility", "services". Услуги объекта — список строк
 в поле "services".
 """
-
-
 def services_stats(data):
-    pass
+    result = {}
+    for obj in data["objects"]:
+        result[obj["type"]] = result.get(obj["type"], []) + obj["services"]
+    for t in result:
+        result[t] = list(dict.fromkeys(result[t]))
+    return result
+    

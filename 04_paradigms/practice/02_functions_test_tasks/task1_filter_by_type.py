@@ -19,7 +19,6 @@
 Возвращается список значений поля "name" для объектов, у которых
 "type" == obj_type, в порядке их следования в данных.
 """
-
-
 def filter_by_type(data, obj_type):
-    pass
+    schools = list(filter(lambda obj: obj['type'] == obj_type, data['objects']))
+    return list(map(lambda obj: obj['name'], schools))
