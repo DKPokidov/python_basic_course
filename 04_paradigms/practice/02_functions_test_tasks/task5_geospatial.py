@@ -21,4 +21,15 @@
 
 
 def find_least_served_districts(data, n=3):
-    pass
+    counts = {}
+    order = {}
+    for idx, obj in enumerate(data.get("objects", [])):
+        district = obj.get("district")
+        if district is None:
+            continue
+        if district not in counts:
+            counts[district] = 0
+            order[district] = idx
+        counts[district] += 1
+    sorted_districts = sorted(counts.items(), key=lambda item: (item[1], order[item[0]]))
+    return sorted_districts[:n]

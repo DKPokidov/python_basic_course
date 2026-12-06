@@ -17,3 +17,16 @@
 с сохранённым содержимым, а файлы original.txt и copy.txt не должны
 существовать.
 """
+from pathlib import Path
+original = Path("original.txt")
+original.write_text("Это оригинальный файл.", encoding="utf-8")
+
+copy = Path("copy.txt")
+copy.write_text(original.read_text(encoding="utf-8"), encoding="utf-8")
+
+renamed = Path("renamed_copy.txt")
+copy.rename(renamed)
+
+original.unlink()
+
+print("Готово. В директории остался файл:", renamed)

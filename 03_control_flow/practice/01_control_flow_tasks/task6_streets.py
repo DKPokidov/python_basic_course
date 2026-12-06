@@ -24,3 +24,9 @@ city_streets = {
     "Нижний Новгород": 480,
     "Екатеринбург": 310,
 }
+count = 0
+for city, streets in city_streets.items():
+    if streets > 400:
+        count += 1
+
+print(f"Количество городов: {count}")
