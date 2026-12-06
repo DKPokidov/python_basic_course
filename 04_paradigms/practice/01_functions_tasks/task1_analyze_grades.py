@@ -22,4 +22,31 @@
 
 
 def analyze_grades(data):
-    pass
+    student_sums = {}
+    student_counts = {}
+    course_sums = {}
+    course_counts = {}
+
+    for name, course, grade in data:
+        student_sums[name] = student_sums.get(name, 0) + grade
+        student_counts[name] = student_counts.get(name, 0) + 1
+
+        course_sums[course] = course_sums.get(course, 0) + grade
+        course_counts[course] = course_counts.get(course, 0) + 1
+
+    students_avg = {
+        name: round(student_sums[name] / student_counts[name], 1)
+        for name in student_sums
+    }
+
+    best_course = None
+    if course_sums:
+        best_course = max(
+            course_sums,
+            key=lambda course: course_sums[course] / course_counts[course]
+        )
+
+    return {
+        'students_avg': students_avg,
+        'best_course': best_course
+    }

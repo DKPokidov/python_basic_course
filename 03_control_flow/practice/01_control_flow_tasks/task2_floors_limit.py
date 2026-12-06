@@ -15,17 +15,18 @@
 """
 
 zone = input('Введите зону ')
-floor = int(input('Введите кол-во этажей '))
 
-if zone == 'историческая':
-    if floor > 5:
+
+if zone == 'историческая' or zone == 'новая':
+    floor = int(input('Введите кол-во этажей '))
+    if zone == 'историческая' and floor > 5:
         print('Превышение нормы!')
-    else:
+    if zone == 'историческая' and floor <= 5:
+        print('Допустимо')
+    if zone == 'новая' and floor > 20:
+        print('Превышение нормы!')
+    if zone == 'новая' and floor <= 20:
         print('Допустимо')
 
-if zone == 'новая':
-    if floor > 20:
-        print('Превышение нормы!')
-    else:
-        print('Допустимо')
-        
+else:
+    print('!')
