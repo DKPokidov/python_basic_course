@@ -47,5 +47,5 @@ class University:
         return sorted(self.students, key=lambda s: s.average_grade, reverse=True)[:n]
 
     def get_students_by_group(self, group_name):
-        return [s.name for s in self.students if s.group == group_name]
+        return [s for s in self.students if s.group == group_name]
     

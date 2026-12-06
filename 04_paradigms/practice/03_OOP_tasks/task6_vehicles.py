@@ -55,16 +55,3 @@ class Motorcycle(Vehicle):
 
     def info(self):
         return super().info() + (', с коляской' if self.has_sidecar else ', без коляски')
-
-
-if __name__ == '__main__':
-    garage = [
-    Vehicle("Lada", "Vesta", 2020),
-    Car("Toyota", "Camry", 2021, 4),
-    Motorcycle("Ural", "T", 1999, True),
-]
-
-for v in garage:
-    print(v.start_engine())
-    print(v.info())
-    
