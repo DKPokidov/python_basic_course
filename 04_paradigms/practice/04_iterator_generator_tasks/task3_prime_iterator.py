@@ -17,10 +17,32 @@ __next__() и __init__(self, start, end).
 
 class PrimeIterator:
     def __init__(self, start, end):
-        pass
+        self.start = start
+        self.end = end
+        self.current = start
 
     def __iter__(self):
-        pass
+        return self
+
+    def prost(self, num):
+        if num < 2:
+            return False
+        if num == 2:
+            return True
+        if num % 2 == 0:
+            return False
+        i = 3
+        while i * i <= num:
+            if num % i == 0:
+                return False
+            i += 2
+        return True
 
     def __next__(self):
-        pass
+        while self.current < self.end:
+            num = self.current
+            self.current += 1
+            if self.prost(num):
+                return num
+        raise StopIteration
+    

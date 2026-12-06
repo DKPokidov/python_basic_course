@@ -20,4 +20,13 @@
 
 
 def accessibility_analysis(data):
-    pass
+    result = {}
+
+    for obj in data.get("objects", []):
+        accessibility = obj.get("accessibility", {})
+
+        if accessibility.get("ramp") is True:
+            district = obj.get("district")
+            result[district] = result.get(district, 0) + 1
+
+    return result
