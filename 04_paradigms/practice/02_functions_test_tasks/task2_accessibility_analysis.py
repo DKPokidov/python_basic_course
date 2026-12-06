@@ -17,7 +17,12 @@
 "coordinates", "accessibility", "services". Район объекта — значение поля
 "district".
 """
-
-
 def accessibility_analysis(data):
-    pass
+    result = {}
+    for obj in data['objects']:
+        result[obj['district']] = 0
+
+    with_ramp = list(filter(lambda obj: obj['accessibility']['ramp'] == True, data['objects']))
+    for obj in with_ramp:
+        result[obj['district']] += 1
+    return result

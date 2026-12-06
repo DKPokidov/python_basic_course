@@ -17,11 +17,8 @@
 2. needs_review(load) — возвращает True, если загруженность меньше 200,
    то есть маршрут требует пересмотра.
 """
-
-
 def load_per_km(route):
-    pass
-
+    return round(route['passengers'] / route['length'], 1)
 
 def needs_review(load):
-    pass
+    return load < 200

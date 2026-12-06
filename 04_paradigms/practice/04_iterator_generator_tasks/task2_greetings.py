@@ -10,7 +10,7 @@
 Функция greetings(names) — генератор, выдаёт строки "Привет, {имя}!"
 для каждого имени из списка names.
 """
-
-
 def greetings(names):
-    yield
+    for name in names:
+        yield f'Привет, {name}!'
+        

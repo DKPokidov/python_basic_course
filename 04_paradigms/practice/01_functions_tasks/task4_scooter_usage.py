@@ -16,7 +16,16 @@
   считайте speed_kmh = 0.0.
 - Возвращает list of новых dicts с добавленным полем speed_kmh.
 """
-
-
 def analyze_scooter_usage(data):
-    pass
+    result = []
+    for trip in data:
+        trip_copy = trip.copy()
+        duration = trip_copy['duration_min']
+        distance = trip_copy['distance_km']
+        if duration == 0:
+            speed_kmh = 0
+        else:
+            speed_kmh = round((distance / duration) * 60, 1)
+        trip_copy['speed_kmh'] = speed_kmh
+        result.append(trip_copy)
+    return result

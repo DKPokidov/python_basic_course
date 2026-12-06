@@ -18,7 +18,6 @@ capacity > threshold. Возвращает список строк "{name} ({cap
 
 Строки возвращаются в порядке следования объектов в данных.
 """
-
-
 def find_overloaded(data, threshold):
-    pass
+    big = list(filter(lambda obj: obj['capacity'] > threshold, data['objects']))
+    return list(map(lambda obj: f"{obj['name']} ({obj['capacity']} мест)", big))
