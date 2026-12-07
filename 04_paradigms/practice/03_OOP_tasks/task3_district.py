@@ -17,14 +17,21 @@
 
 
 class District:
-    def __init__(self):
-        pass
+    def __init__(self, buildings=[]):
+        self.buildings = buildings
 
     def add_building(self, building):
-        pass
+        self.buildings.append(building)
 
     def get_total_height(self):
-        pass
+        total = 0
+        for building in self.buildings:
+            total += building.height
+        return total
 
     def get_buildings_by_type(self, building_type):
-        pass
+        res = []
+        for building in self.buildings:
+            if building.type == building_type:
+                res.append(building.name)
+        return res

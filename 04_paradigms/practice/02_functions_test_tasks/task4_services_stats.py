@@ -20,4 +20,12 @@
 
 
 def services_stats(data):
-    pass
+    res = {}
+    for obj in data["objects"]:
+        type = obj["type"]
+        if type not in res:
+            res[type] = []
+        for service in obj["services"]:
+            if service not in res[type]:
+                res[type].append(service)
+    return res
