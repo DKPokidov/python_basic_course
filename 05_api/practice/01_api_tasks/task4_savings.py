@@ -49,17 +49,68 @@ format_rate_table(rates) -> str
 """
 
 
-def best_currency_to_travel(rates, budget):
+CBR_URL = "https://www.cbr.ru/scripts/XML_daily.asp"
+
+import requests
+import xmltodict
+
+def fetch_rates(url=CBR_URL):
+    response = requests.get(url, timeout=10)
+    try:
+        response.raise_for_status()
+        data = xmltodict.parse(response.content)
+        return data
+    except requests.exceptions.HTTPError:
+        return None
+
+data = fetch_rates()
+
+def get_currency_rate(data, code):
+     for valute in data['ValCurs']['Valute']:
+        if valute['CharCode'] == code:
+            return float(valute['VunitRate'].replace(',', '.'))
+
+
+def get_all_rates(data):
+    rates = {}
+    for valute in data['ValCurs']['Valute']:
+        rates[valute['CharCode']] = get_currency_rate(data, valute['CharCode'])
+    return rates
     pass
+
+rates = get_all_rates(data)
+
+
+def best_currency_to_travel(rates, budget):
+    rates_tuple_list = [(cur, rates[cur]) for cur in rates.keys()]
+    return min(rates_tuple_list, key=lambda x: x[1])[0]
 
 
 def how_much_you_get(rates, budget, code):
-    pass
+    return budget / rates[code]
 
 
 def currency_trend(rates_today, rates_yesterday, code):
+    output = {
+                'code': code,
+                'today': rates_today[code],
+                'yesterday': rates_yesterday[code],
+            }
+    output["change"] = output["today"] - output["yesterday"]
+    output["direction"] = ["same", ["down", "up"][output['change'] > 0]][bool(output['change'])]
+    return output
+    # ["same", ...] > 0]][bool(output['change'])] <- условие что не ноль, если ноль(False) то берет нулевой элемент
+    # ["down", "up"][output['change'] > 0]
     pass
 
 
 def format_rate_table(rates):
+    rates_tuple_list = [(cur, rates[cur]) for cur in rates.keys()]
+    rates_tuple_list.sort(key=lambda x: x[1])
+    output_sting = ""
+    for code, rate in rates_tuple_list:
+        output_sting += f"{code}: {rate:.2f} руб.\n"
+    return output_sting
     pass
+
+print(format_rate_table(rates))
