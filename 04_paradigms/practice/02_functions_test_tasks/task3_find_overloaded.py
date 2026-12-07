@@ -21,4 +21,8 @@ capacity > threshold. Возвращает список строк "{name} ({cap
 
 
 def find_overloaded(data, threshold):
-    pass
+    res = []
+    for obj in data["objects"]:
+        if obj["capacity"] > threshold:
+            res.append(f"{obj['name']} ({obj['capacity']} мест)")
+    return res

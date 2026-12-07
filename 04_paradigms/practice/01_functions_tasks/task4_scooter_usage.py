@@ -19,4 +19,15 @@
 
 
 def analyze_scooter_usage(data):
-    pass
+    lst_new_dicts = []
+    for dict_trip in data:
+
+        distance_km = dict_trip["distance_km"]
+        duration_min = dict_trip["duration_min"]
+        if duration_min == 0:
+            speed_kmh = 0.0
+        else:
+            speed_kmh = round((distance_km / duration_min) * 60, 1)
+        dict_trip["speed_kmh"] = speed_kmh
+        lst_new_dicts.append(dict_trip)
+    return lst_new_dicts
