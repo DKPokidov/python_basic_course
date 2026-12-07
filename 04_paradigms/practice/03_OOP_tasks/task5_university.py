@@ -26,21 +26,34 @@
 
 class Student:
     def __init__(self, name, group, average_grade):
-        pass
+        self.name = name 
+        self.group = group
+        self.average_grade = average_grade if average_grade <= 5.0 else 5.0
 
     def improve_grade(self, points):
-        pass
+        self.average_grade = self.average_grade + points
+        return self.average_grade
+
+    def __repr__(self):
+        return f"{self.name}, {self.group}, {self.average_grade}"
 
 
 class University:
-    def __init__(self, name):
-        pass
+    def __init__(self, name, students=None):
+        self.name = name
+        self.students = students
 
     def enroll_student(self, student):
-        pass
+        self.students.append(student)
+        return self.students
 
     def get_top_students(self, n):
-        pass
+        return sorted(self.students, key=lambda s: s.average_grade, reverse=True)[:n]
 
     def get_students_by_group(self, group_name):
-        pass
+        result = []
+        for student in self.students:
+            if student.group == group_name:
+                result.append(student)
+        return result
+

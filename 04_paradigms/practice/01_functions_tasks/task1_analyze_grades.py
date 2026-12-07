@@ -21,5 +21,31 @@
 """
 
 
+
 def analyze_grades(data):
-    pass
+    students = {}
+    courses = {}
+    for student, course, grade in data:
+        if student not in students:
+            students[student] = []
+        students[student].append(grade)
+        if course not in courses:
+            courses[course] = []
+        courses[course].append(grade)
+    students_avg = {}
+    for student in students:
+        average_grade = round(sum(students[student]) / len(students[student]), 1)
+        students_avg[student] = average_grade
+
+    best_course = None
+    best_avg = -1 
+    for course in courses:
+        avg_course = sum(courses[course]) / len(courses[course])
+        if avg_course > best_avg:
+            best_avg = avg_course
+            best_course = course
+    return {'students_avg': students_avg, 'best_course': best_course}
+
+        
+    
+    

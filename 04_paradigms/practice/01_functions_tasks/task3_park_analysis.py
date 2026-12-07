@@ -18,5 +18,15 @@
 """
 
 
-def analyze_park(data, threshold=50):
-    pass
+
+def analyze_park(park_data, threshold=50):
+    key_list = []
+    value_list =[]
+    for name, info in park_data.items():
+        density = info['visitors_day'] / info['area_ha']
+        entrance_load = info['visitors_day'] / info['entrances']
+        stat = lambda den: 'перегружен' if den >= threshold else 'в норме' 
+        status = stat(density) 
+        key_list.append(name)
+        value_list.append({'density': round(density, 1), 'entrance_load': round(entrance_load), 'status': status})
+    return dict(zip(key_list, value_list))

@@ -19,4 +19,13 @@
 
 
 def analyze_scooter_usage(data):
-    pass
+  result = []
+  for trip in data:
+    if trip["duration_min"] == 0:
+      speed_kmh = 0.0
+    else:
+      speed_kmh = round((trip["distance_km"] / trip["duration_min"]) * 60, 1)
+    new_trip = trip.copy() 
+    new_trip["speed_kmh"] = speed_kmh
+    result.append(new_trip)
+  return result 

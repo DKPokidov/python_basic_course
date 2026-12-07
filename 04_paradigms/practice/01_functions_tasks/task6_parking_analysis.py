@@ -20,3 +20,25 @@
    * строки: «Парковка_1;100;90;90.0» (занятость_% — число с плавающей точкой);
    * заголовок записывается всегда, даже если подходящих парковок нет.
 """
+with open("parkings.txt","r", encoding="utf-8") as f:
+    lines = f.readlines()
+
+high_load_parkings = []
+
+for line in lines[1:]:
+   line = line.strip()
+   if line == "":
+      continue
+   parts = line.split(";")
+   name = parts[0]
+   capacity = int(parts[1])  
+   busy = int(parts[2])  
+   
+   load = busy / capacity * 100 
+   if load > 80:
+      high_load_parkings.append(f"{name};{capacity};{busy};{load}\n")
+with open("high_load_parkings.txt", "w", encoding="utf-8") as f:
+   f.write("название_парковки;вместимость;занято;занятость_%\n")
+   for item in high_load_parkings:
+      f.write(item)
+
