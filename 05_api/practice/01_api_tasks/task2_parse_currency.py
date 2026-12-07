@@ -58,8 +58,24 @@ get_all_rates(data) -> dict
 
 
 def get_currency_rate(data, code):
-    pass
+    if not data:
+        return None
+    valutes=data['ValCurs']['Valute']
+    for valute in valutes:
+        if valute['CharCode'] == code:
+            if 'VunitRate' in valute:
+                return float(valute['VunitRate'].replace(',', '.'))
+            return float(valute['Value'].replace(',', '.'))
+    return None
 
 
 def get_all_rates(data):
-    pass
+    t=[]
+    y=[]
+    for valute in data['ValCurs']['Valute']:
+        t.append(valute['CharCode'])
+        if 'VunitRate' in valute:
+            y.append(float(valute['VunitRate'].replace(',', '.')))
+        else:
+            y.append(float(valute['Value'].replace(',', '.')))
+    return dict(zip(t,y))
