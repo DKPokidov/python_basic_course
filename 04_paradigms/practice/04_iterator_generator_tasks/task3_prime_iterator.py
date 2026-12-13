@@ -29,7 +29,7 @@ class PrimeIterator:
             self.start += 1
 
             is_prime = True
-            for i in range(2, number):
+            for i in range(1, number):
                 if number % i == 0:
                     is_prime = False
                     break
@@ -38,4 +38,3 @@ class PrimeIterator:
                 return number
 
         raise StopIteration
-            

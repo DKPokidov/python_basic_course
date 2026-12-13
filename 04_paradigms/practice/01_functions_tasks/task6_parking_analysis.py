@@ -23,10 +23,10 @@
 
 with open('parkings.txt', 'r') as parkings_file, open('high_load_parkings.txt', 'w') as high_load_file:
     high_load_file.write('название_парковки;вместимость;занято;занятость_%\n')
-    lines = parkings_file.readlines() # возвращает список строк 
-    for line in lines[1:]: # срез для пропуска заголовка
-        parts = line.strip().split(';') # стрип удаляет пробелы в конце и начале строки и символ переноса на новую строку
-        parking = parts[0]              # сплит разделаяет строку по указанному символу и возвращает список элементов
+    lines = parkings_file.readlines()  # возвращает список строк 
+    for line in lines[1:]:  # срез для пропуска заголовка
+        parts = line.strip().split(';')  # стрип удаляет пробелы в конце и начале строки и символ переноса на новую строку
+        parking = parts[0]               # сплит разделаяет строку по указанному символу и возвращает список элементов
         capacity = parts[1]
         busy = parts[2]
         busyness = round(int(busy) / int(capacity) * 100, 1)
