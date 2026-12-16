@@ -48,18 +48,65 @@ format_rate_table(rates) -> str
     Строки разделяются символом перевода строки '\\n'.
 """
 
+rates = {
+        'USD': 77.2736,
+        'EUR': 91.2965,
+        'JPY': 0.496107,
+        'GBP': 104.4353,
+        'CNY': 11.2394,
+    }
+
 
 def best_currency_to_travel(rates, budget):
-    pass
+    '''Возвращает код валюты, в которой за бюджет рублей получится больше всего
+        денег (то есть код валюты с наименьшим курсом).'''
+    best_travel_valute = min(rates, key=rates.get)
+    valute_budget = round(budget / valute_budget, 2)
+    return valute_budget
 
 
 def how_much_you_get(rates, budget, code):
-    pass
+    '''Возвращает, сколько единиц валюты code можно получить за budget рублей:
+            budget / rates[code]'''
+    return round(budget / rates[code], 2)
 
 
 def currency_trend(rates_today, rates_yesterday, code):
-    pass
-
+    '''Сравнивает курс валюты сегодня и вчера. Возвращает словарь:
+            {
+                'code': код_валюты,
+                'today': курс_сегодня,
+                'yesterday': курс_вчера,
+                'change': курс_сегодня - курс_вчера,
+                'direction': 'up' | 'down' | 'same',
+            }   
+        direction равен 'up', если курс вырос (change > 0), 'down' — если упал
+        (change < 0), и 'same' — если не изменился (change == 0.0).'''
+    result = {}
+    result['code'] = code
+    result['today'] = rates_today[code]
+    result['yesterday'] = rates_yesterday[code]
+    result['change'] = round(rates_today[code] - rates_yesterday[code], 2)
+    if result['change'] > 0:
+        result['direction'] = 'up'
+    elif result['change'] < 0:
+        result['direction'] = 'down'
+    else:
+        result['direction'] = 'same'
+    return result
 
 def format_rate_table(rates):
-    pass
+    '''Возвращает многострочную строку с курсами, отсортированными по возрастанию
+        курса (самая дешёвая валюта — первая строка). Каждая строка имеет вид:
+            'JPY: 0.50 руб.'
+        Курс округляется до двух знаков после запятой (f'{курс:.2f}').
+        Строки разделяются символом перевода строки '\\n'.'''
+    lines = []
+    sorted_rates = sorted(rates, key=rates.get)
+    for code in sorted_rates:
+        result_str = f'{code}: {rates[code]:.2f} руб.'
+        lines.append(result_str)
+    return '\n'.join(lines)
+
+
+print(format_rate_table(rates))

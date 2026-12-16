@@ -55,11 +55,54 @@ get_all_rates(data) -> dict
     Возвращает словарь {код_валюты: курс_float} для всех валют,
     представленных в data.
 """
+data = {
+            'ValCurs': {
+                '@Date': '28.02.2026',
+                'Valute': [
+                    {
+                        'CharCode': 'USD',
+                        'Nominal': '1',
+                        'Name': 'Доллар США',
+                        'Value': '77,2736',
+                        'VunitRate': '77,2736',
+                    },
+                    {
+                        'CharCode': 'EUR',
+                        'Nominal': '1',
+                        'Name': 'Евро',
+                        'Value': '91,2965',
+                        'VunitRate': '91,2965',
+                    },
+                    {
+                        'CharCode': 'JPY',
+                        'Nominal': '100',
+                        'Name': 'Иен',
+                        'Value': '49,6107',
+                        'VunitRate': '0,496107',
+                    },
+                ]
+            }
+        }
 
 
-def get_currency_rate(data, code):
-    pass
+def get_currency_rate(data, code) -> float:
+    index = 0
+    while data['ValCurs']['Valute'][index]['CharCode'] != code:
+        index += 1
+    if data['ValCurs']['Valute'][index]['VunitRate']:
+        currency_of_interest = float(data['ValCurs']['Valute'][index]['VunitRate'].replace(',', '.'))
+    else:
+        currency_of_interest = float(data['ValCurs']['Valute'][index]['Value'].replace(',', '.'))
+
+    return currency_of_interest
 
 
-def get_all_rates(data):
-    pass
+def get_all_rates(data) -> dict:
+    result = {}
+    for items in data['ValCurs']['Valute']:
+        result[items['CharCode']] = float(items['VunitRate'].replace(',', '.'))
+    return result
+
+print(get_all_rates(data))
+
+print(get_currency_rate(data, 'JPY'))
