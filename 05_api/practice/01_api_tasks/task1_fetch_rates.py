@@ -40,8 +40,19 @@ API ЦБ РФ возвращает курсы валют на текущий д�
     {'ValCurs': {'@Date': '...', 'Valute': {...или список...}}}
 """
 
+import xmltodict
+import requests
 CBR_URL = "https://www.cbr.ru/scripts/XML_daily.asp"
 
 
-def fetch_rates(url=CBR_URL):
-    pass
+def fetch_rates(url: str = CBR_URL):
+    response = requests.get(url, timeout=10)
+    try:
+        response.raise_for_status()
+    except requests.exceptions.HTTPError:
+        return None
+    return xmltodict.parse(response.content)
+
+
+if __name__ == '__main__':
+    print(fetch_rates())
