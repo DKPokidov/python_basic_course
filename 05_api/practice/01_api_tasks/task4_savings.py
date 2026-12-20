@@ -49,17 +49,29 @@ format_rate_table(rates) -> str
 """
 
 
-def best_currency_to_travel(rates, budget):
-    pass
+def best_currency_to_travel(rates: dict, budget: int) -> 'str':
+    return min(rates.items(), key=lambda x: x[1])[0]
 
 
-def how_much_you_get(rates, budget, code):
-    pass
+def how_much_you_get(rates: dict, budget: int, code: str) -> float:
+    return budget / rates[code]
 
 
-def currency_trend(rates_today, rates_yesterday, code):
-    pass
+def currency_trend(rates_today: dict, rates_yesterday: dict, code: str) -> dict:
+    today = rates_today[code]
+    yesterday = rates_yesterday[code]
+    change = today - yesterday
+    if change > 0:
+        direction = 'up'
+    elif change == 0:
+        direction = 'same'
+    else:
+        direction = 'down'
+    return {'code': code, 'today': today, 'yesterday': yesterday, 'change': change, 'direction': direction}
 
 
-def format_rate_table(rates):
-    pass
+def format_rate_table(rates: dict) -> str:
+    valutes = ''
+    for code, rate in sorted(rates.items(), key=lambda x: x[1]):
+        valutes += f'{code}: {rate:.2f} руб.\n'
+    return valutes

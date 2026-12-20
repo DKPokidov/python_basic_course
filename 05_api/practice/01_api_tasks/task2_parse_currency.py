@@ -57,9 +57,28 @@ get_all_rates(data) -> dict
 """
 
 
-def get_currency_rate(data, code):
-    pass
+def get_currency_rate(data: dict, code: str):
+    if data is not None:
+        for valute in data['ValCurs']['Valute']:
+            if valute['CharCode'] == code:
+                return float(valute['VunitRate'].replace(',', '.'))
+        else:
+            return None
+    raise ValueError
 
 
-def get_all_rates(data):
-    pass
+def get_all_rates(data: dict):
+    if data is not None:
+        valutes = {}
+        for valute in data['ValCurs']['Valute']:
+            valutes[valute['CharCode']] = float(
+                valute['VunitRate'].replace(',', '.'))
+        return valutes
+    raise ValueError
+
+
+if __name__ == '__main__':
+    from task1_fetch_rates import fetch_rates
+    data = fetch_rates()
+    print(get_currency_rate(data, 'USD'))
+    print(get_all_rates(data))
