@@ -47,19 +47,38 @@ format_rate_table(rates) -> str
     Курс округляется до двух знаков после запятой (f'{курс:.2f}').
     Строки разделяются символом перевода строки '\\n'.
 """
-
-
 def best_currency_to_travel(rates, budget):
-    pass
+    lowest = min(rates.values())
+    for code, rate in rates.items():
+        if rate == lowest:
+            return code
 
 
 def how_much_you_get(rates, budget, code):
-    pass
+    return budget / rates[code]
 
 
 def currency_trend(rates_today, rates_yesterday, code):
-    pass
+    today = rates_today[code]
+    yesterday = rates_yesterday[code]
+    change = today - yesterday
+    if not change:
+        direction = "same"
+    elif change > 0:
+        direction = "up"
+    else:
+        direction = "down"
+    return {
+        "code": code,
+        "today": today,
+        "yesterday": yesterday,
+        "change": change,
+        "direction": direction
+    }
 
 
 def format_rate_table(rates):
-    pass
+    formatted = ''
+    for code in sorted(rates, key=lambda x: rates[x]):
+        formatted += f"{code}: {rates[code]:.2f} руб.\n"
+    return formatted

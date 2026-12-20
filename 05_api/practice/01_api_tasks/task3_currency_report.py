@@ -31,17 +31,24 @@ top_expensive(rates, n) -> list
 """
 
 
-def highest_rate(rates):
-    pass
+def highest_rate(rates: dict):
+    highest = max(rates.values())
+    for code, rate in rates.items():
+        if rate == highest:
+            return code
+
 
 
 def lowest_rate(rates):
-    pass
+    lowest = min(rates.values())
+    for code, rate in rates.items():
+        if rate == lowest:
+            return code
 
 
 def convert(rates, amount, from_code, to_code):
-    pass
+    return amount * rates[from_code] / rates[to_code]
 
 
 def top_expensive(rates, n):
-    pass
+    return sorted(rates, key=lambda x: rates[x], reverse=True)[:n]
