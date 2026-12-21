@@ -32,16 +32,16 @@ top_expensive(rates, n) -> list
 
 
 def highest_rate(rates):
-    pass
+    return max(rates, key=rates.get)
 
 
 def lowest_rate(rates):
-    pass
+    return min(rates, key=rates.get)
 
 
 def convert(rates, amount, from_code, to_code):
-    pass
+    return amount * rates[from_code] / rates[to_code]
 
 
 def top_expensive(rates, n):
-    pass
+    return sorted(rates, key=rates.get, reverse=True)[:n]
