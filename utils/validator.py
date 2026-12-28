@@ -107,9 +107,7 @@ MODULES = {
             "task4_noisy_measurements.py",
         ],
         "practice/05_lab_transport": [
-            "lab_transport.ipynb",
-            "lab_transport_solution.py",
-            "README.md",
+            "lab_transport_task.py",
         ],
     },
     "05_api": {
