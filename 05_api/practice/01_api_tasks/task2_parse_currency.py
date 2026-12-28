@@ -57,9 +57,33 @@ get_all_rates(data) -> dict
 """
 
 
+def _iter_valutes(data):
+    """Возвращает список валют; xmltodict отдаёт словарь, если валюта одна."""
+    valutes = data["ValCurs"]["Valute"]
+    if isinstance(valutes, dict):
+        return [valutes]
+    return valutes
+
+
+def _to_float(value):
+    """Преобразует строку курса с запятой: '77,2736' -> 77.2736."""
+    return float(value.replace(",", "."))
+
+
 def get_currency_rate(data, code):
-    pass
+    for valute in _iter_valutes(data):
+        if valute.get("CharCode") == code:
+            value = valute.get("VunitRate") or valute.get("Value")
+            return _to_float(value)
+    return None
 
 
 def get_all_rates(data):
-    pass
+    rates = {}
+    for valute in _iter_valutes(data):
+        code = valute.get("CharCode")
+        value = valute.get("VunitRate") or valute.get("Value")
+        if code is None or value is None:
+            continue
+        rates[code] = _to_float(value)
+    return rates
