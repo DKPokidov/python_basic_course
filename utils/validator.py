@@ -106,6 +106,11 @@ MODULES = {
             "task3_prime_iterator.py",
             "task4_noisy_measurements.py",
         ],
+        "practice/05_lab_transport": [
+            "lab_transport.ipynb",
+            "lab_transport_solution.py",
+            "README.md",
+        ],
     },
     "05_api": {
         "practice/01_api_tasks": [
