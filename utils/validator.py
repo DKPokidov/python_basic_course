@@ -58,12 +58,12 @@ MODULES = {
             "task2_floors_limit.py",
             "task3_green_zones.py",
             "task4_attractions.py",
-            "task5_routes.py",
-            "task6_streets.py",
-            "task7_green_areas.py",
-            "task8_dense_districts.py",
-            "task9_green_balance.py",
-            "task10_city_growth.py",
+            "task5_bus_stop.py",
+            "task6_crosswalk_signal.py",
+            "task7_park_benches.py",
+            "task8_elevator.py",
+            "task9_budget.py",
+            "task10_temperature.py",
         ],
         "practice/02_control_flow_tasks": [
             "task11_routes.py",
@@ -105,6 +105,9 @@ MODULES = {
             "task2_greetings.py",
             "task3_prime_iterator.py",
             "task4_noisy_measurements.py",
+        ],
+        "practice/05_lab_transport": [
+            "lab_transport_task.py",
         ],
     },
     "05_api": {

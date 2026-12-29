@@ -50,16 +50,38 @@ format_rate_table(rates) -> str
 
 
 def best_currency_to_travel(rates, budget):
-    pass
+    # Бюджет фиксирован, поэтому выгоднее валюта с наименьшим курсом.
+    return min(rates, key=rates.get)
 
 
 def how_much_you_get(rates, budget, code):
-    pass
+    return budget / rates[code]
 
 
 def currency_trend(rates_today, rates_yesterday, code):
-    pass
+    today = rates_today[code]
+    yesterday = rates_yesterday[code]
+    change = today - yesterday
+
+    if change > 0:
+        direction = "up"
+    elif change < 0:
+        direction = "down"
+    else:
+        direction = "same"
+
+    return {
+        "code": code,
+        "today": today,
+        "yesterday": yesterday,
+        "change": change,
+        "direction": direction,
+    }
 
 
 def format_rate_table(rates):
-    pass
+    lines = [
+        f"{code}: {rate:.2f} руб."
+        for code, rate in sorted(rates.items(), key=lambda item: item[1])
+    ]
+    return "\n".join(lines)
